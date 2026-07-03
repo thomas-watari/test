@@ -1,0 +1,96 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: #f5f0e6;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    max-width: 620px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+.status {
+    font-weight: bold;
+    margin-bottom: 16px;
+    min-height: 1.5em;
+}
+
+.status-player_win { color: #2e7d32; }
+.status-ai_win { color: #c62828; }
+.status-draw { color: #616161; }
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 1px;
+    background: #c8a165;
+    border: 4px solid #8a5a2b;
+    aspect-ratio: 1 / 1;
+    max-width: 560px;
+    margin: 0 auto;
+    touch-action: manipulation;
+}
+
+.cell {
+    position: relative;
+    background: #dcb877;
+    cursor: pointer;
+}
+
+.cell::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 78%;
+    height: 78%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    display: none;
+}
+
+.cell.stone-black::after {
+    display: block;
+    background: radial-gradient(circle at 35% 35%, #555, #000);
+}
+
+.cell.stone-white::after {
+    display: block;
+    background: radial-gradient(circle at 35% 35%, #fff, #ccc);
+    border: 1px solid #999;
+}
+
+.cell.stone-black,
+.cell.stone-white {
+    cursor: default;
+}
+
+.note {
+    margin-top: 12px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+#reset-button {
+    margin-top: 20px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    background: #8a5a2b;
+    color: #fff;
+    cursor: pointer;
+}
+
+#reset-button:hover {
+    background: #714722;
+}
